@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Garden | باغ رازها</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#ff75b5;
+  --purple:#a879ff;
+  --deep:#211331;
+  --light:#fff0fa;
+  --glass:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:'Vazirmatn',sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at 20% 20%,#713c8c 0,transparent 35%),
+    radial-gradient(circle at 80% 80%,#923f79 0,transparent 35%),
+    linear-gradient(135deg,#180f2b,#32183d,#21132f);
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+#stars{
+  position:fixed;inset:0;pointer-events:none;
+  overflow:hidden;z-index:0;
+}
+.star{
+  position:absolute;color:#fff;opacity:.7;
+  animation:twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.2;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.3)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-13px)}
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes rise{
+  to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+.container{
+  position:relative;z-index:1;
+  width:min(680px,92%);
+  margin:auto;padding:55px 0;
+}
+.screen{display:none;text-align:center;animation:appear .7s ease both}
+.screen.active{display:block}
+.logo{
+  font-size:13px;letter-spacing:3px;
+  color:#e8c6ff;margin-bottom:35px;
+}
+.hero-icon{
+  font-size:85px;display:block;margin-bottom:22px;
+  animation:float 3s infinite ease-in-out;
+  filter:drop-shadow(0 0 20px #ff8bc9);
+}
+h1{
+  font-size:clamp(29px,7vw,45px);margin-bottom:16px;
+  background:linear-gradient(90deg,#fff,#ffadd7,#d5b5ff);
+  -webkit-background-clip:text;color:transparent;
+}
+.subtitle{
+  color:#e5d5ef;line-height:2.2;font-size:15px;
+  max-width:470px;margin:0 auto 30px;
+}
+.card{
+  background:var(--glass);border:1px solid #ffffff25;
+  border-radius:27px;padding:28px 22px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 15px 50px #10071d55;margin:20px 0;
+}
+.primary-btn{
+  color:white;background:linear-gradient(110deg,#ff69ac,#a56aff);
+  padding:15px 30px;border-radius:50px;
+  font-size:15px;font-weight:700;
+  box-shadow:0 8px 25px #e65fa955;transition:.3s;
+}
+.primary-btn:hover{transform:translateY(-4px) scale(1.03)}
+.secondary-btn{
+  background:#ffffff14;border:1px solid #ffffff35;
+  color:white;border-radius:40px;padding:12px 22px;
+  margin:5px;transition:.2s;
+}
+.secondary-btn:hover{background:#ffffff28}
+.progress{
+  height:7px;background:#ffffff20;
+  border-radius:20px;overflow:hidden;margin-bottom:25px;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#ff75b5,#bd8cff);
+  transition:.5s;
+}
+.question{font-size:19px;line-height:2;margin:15px 0 25px}
+.answer{
+  display:block;width:100%;margin:10px 0;padding:14px;
+  color:white;border:1px solid #ffffff35;
+  border-radius:15px;background:#ffffff12;
+  font-size:15px;transition:.2s;
+}
+.answer:hover{
+  background:#d66abf44;border-color:#ff9bd0;
+  transform:translateY(-2px);
+}
+.envelopes{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-top:25px;
+}
+.envelope{
+  padding:22px 5px;border-radius:20px;
+  background:linear-gradient(145deg,#75458d,#bd5f9b);
+  border:1px solid #ffffff40;font-size:42px;
+  transition:.3s;animation:float 3s infinite ease-in-out;
+}
+.envelope:nth-child(2){animation-delay:.4s}
+.envelope:nth-child(3){animation-delay:.8s}
+.envelope:hover{transform:translateY(-8px) rotate(-4deg)}
+.envelope small{
+  display:block;font-size:11px;color:white;margin-top:8px;
+}
+.envelope.opened{border-color:#ffd1ed;background:linear-gradient(145deg,#a65d9c,#8058b5)}
+.letter{
+  background:linear-gradient(145deg,#fff1f9,#f3e7ff);
+  color:#49304f;border-radius:22px;padding:28px 23px;
+  line-height:2.5;text-align:right;
+  box-shadow:0 0 35px #ff9bd944;
+}
+.letter h2{text-align:center;color:#ad4d91;margin-bottom:20px}
+.letter p{white-space:pre-line}
+.emotional-note{
+  margin:18px 0 25px;
+  padding:19px 16px;
+  border-radius:20px;
+  border:1px solid #ffaddb77;
+  background:linear-gradient(120deg,#ff75b533,#a879ff33);
+  box-shadow:0 8px 30px #ff75b522;
+  color:#ffe4f4;
+  font-size:16px;
+  font-weight:700;
+  line-height:2.2;
+  animation:float 3s ease-in-out infinite;
+}
+.emotional-note .sticker{
+  display:block;
+  font-size:38px;
+  margin-bottom:5px;
+}
+.result{margin-top:20px;line-height:2.2;color:#ffe2f2}
+.choice-btn{
+  display:block;width:100%;padding:14px 12px;
+  margin:11px 0;color:white;border:1px solid #ffffff35;
+  border-radius:16px;background:#ffffff12;
+  font-size:14px;transition:.25s;
+}
+.choice-btn:hover{background:#d66abf44;border-color:#ff9bd0;transform:translateY(-2px)}
+.choice-btn.selected{
+  background:linear-gradient(110deg,#ff69ac88,#a56aff88);
+  border-color:#ffc0e4;
+}
+.choice-btn.soft-choice{
+  font-size:12px;
+  opacity:.8;
+  padding:10px;
+  background:#ffffff09;
+}
+textarea{
+  width:100%;min-height:125px;resize:vertical;
+  padding:15px;margin-top:15px;border-radius:16px;
+  border:1px solid #ffffff35;outline:none;
+  background:#ffffff12;color:white;
+  font-family:inherit;font-size:14px;line-height:2;
+}
+textarea::placeholder{color:#e5d5ef99}
+textarea:focus{border-color:#ff9bd0}
+.copy-area{display:none;animation:appear .7s ease both}
+.copy-area.show{display:block}
+.copy-btn{
+  width:100%;padding:17px;font-size:16px;
+  color:white;border-radius:18px;font-family:inherit;
+  font-weight:800;background:linear-gradient(110deg,#ff69ac,#a56aff);
+  box-shadow:0 8px 25px #e65fa955;transition:.3s;
+}
+.copy-btn:hover{transform:translateY(-3px)}
+.copy-instruction{
+  display:none;margin-top:20px;padding:18px;
+  border:1px solid #ffffff35;border-radius:18px;
+  background:#ffffff12;line-height:2.3;color:#ffe2f2;
+}
+.copy-instruction.show{display:block;animation:appear .5s ease both}
+footer{
+  text-align:center;color:#ffffff66;
+  font-size:11px;margin-top:45px;
+}
+.heart{
+  position:fixed;bottom:-40px;pointer-events:none;
+  animation:rise 5s linear forwards;z-index:5;
+}
+@media(max-width:480px){
+  .container{padding:35px 0}
+  .card{padding:23px 15px}
+  .envelope{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+
+<main class="container">
+
+<section class="screen active" id="home">
+  <div class="logo">✦ SECRET GARDEN ✦</div>
+  <span class="hero-icon">🌷</span>
+  <h1>به باغ رازها خوش اومدی</h1>
+  <p class="subtitle">
+    یک مسیر کوچولو، چند تا سورپرایز و در آخر
+    یک پیام که برای تو آماده شده...
+  </p>
+  <div class="card">
+    <p style="line-height:2;color:#f5dff2">
+      اینجا قرار نیست اتفاق عجیب‌وغریبی بیفته؛
+      فقط قراره چند لحظه لبخند بزنی.
+      <br>آماده‌ای وارد باغ بشی؟
+    </p>
+  </div>
+  <button class="primary-btn" onclick="goTo('game')">
+    ورود به باغ جادویی ✨
+  </button>
+</section>
+
+<section class="screen" id="game">
+  <div class="logo">THE LITTLE CHALLENGE</div>
+  <h1>سه مرحله تا سورپرایز</h1>
+  <p class="subtitle">جواب‌ها فقط برای سرگرمی هستن؛ با خیال راحت انتخاب کن!</p>
+  <div class="card">
+    <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    <p id="stage">مرحله ۱ از ۳</p>
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+    <p id="feedback" class="result"></p>
+  </div>
+</section>
+
+<section class="screen" id="surprises">
+  <div class="logo">SECRET ENVELOPES</div>
+  <span class="hero-icon">💌</span>
+  <h1>سه پاکت مرموز</h1>
+  <p class="subtitle">هر کدوم رو دوست داری باز کن!</p>
+  <div class="envelopes">
+    <button class="envelope" id="envelope-0" onclick="openEnvelope(0)">💌<small>پاکت اول</small></button>
+    <button class="envelope" id="envelope-1" onclick="openEnvelope(1)">💌<small>پاکت دوم</small></button>
+    <button class="envelope" id="envelope-2" onclick="openEnvelope(2)">💌<small>پاکت سوم</small></button>
+  </div>
+  <div class="card" id="envelope-content" style="display:none">
+    <div style="font-size:45px">✨</div>
+    <p id="envelope-text" class="result"></p>
+  </div>
+  <button class="primary-btn" style="margin-top:25px" onclick="goTo('letter')">
+    رسیدن به نامه‌ی آخر 💗
+  </button>
+</section>
+
+<section class="screen" id="letter">
+  <div class="logo">A LITTLE MESSAGE FOR YOU</div>
+  <span class="hero-icon">💗</span>
+  <h1>یک حرف از ته دل</h1>
+
+  <div class="letter">
+    <h2>برای ملیکا خانوم</h2>
+    <p>سلام آهوی علی! 🥺
+
+راستش من خیلی خیلی خیلی عاشقتم و دوستت دارم و فکر می‌کنم خیلی‌ها اینو فهمیدن، ولی نمی‌دونم تو چرا نمی‌خوای قبول کنی که من عاشقتم و وارد رابطه نمی‌شی. تا الان هم چند دفعه بهت پیشنهاد دادم، ولی خب هر بار قبول نکردی. 🥺
+
+با این حال هنوزم دوستت دارم و امیدوارم این‌سری قبول کنی و بهم یه فرصت بدی. منم قول می‌دم تمام تلاشم رو برای رابطه بذارم و خودمو بهت ثابت کنم. فقط نیاز به فرصت دارم، ملیکا!
+
+ملیکا، لطفاً نزن تو ذوقم 🥺❤️
+
+البته هر تصمیمی بگیری، به احساست و انتخابت احترام می‌ذارم. 🌷</p>
+  </div>
+
+  <div class="emotional-note">
+    <span class="sticker">🥺💗</span>
+    چشمم خسته شد تا اینو برات درست کردم، قبول کن!
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:15px">نظرت چیه؟</h2>
+    <p class="subtitle" style="margin-bottom:15px">
+      هر جوابی داشته باشی، قابل احترامه.
+    </p>
+
+    <div id="final-choices">
+      <button class="choice-btn" onclick="chooseAnswer('answer1',this)">
+        منم دوست دارم ولی غرورم نمی‌ذاشت بگم 😂❤️
+      </button>
+      <button class="choice-btn" onclick="chooseAnswer('answer2',this)">
+        منم عاشقتمممم 😍❤️
+      </button>
+      <button class="choice-btn" onclick="chooseAnswer('answer3',this)">
+        بیا رابطه رو شروع کنیممم 😂❤️
+      </button>
+      <button class="choice-btn soft-choice" onclick="chooseAnswer('answer4',this)">
+        فعلاً چنین حسی ندارم 🌷
+      </button>
+    </div>
+
+    <p id="final-result" class="result"></p>
+
+    <div style="margin-top:25px;text-align:right">
+      <label for="opinion" style="font-weight:700">حرف دیگه‌ای هم داری؟ 💌</label>
+      <p style="font-size:12px;color:#e5d5ef;margin-top:7px;line-height:2">
+        اگه دوست داشتی، می‌تونی نظرت رو اینجا بنویسی. این قسمت اختیاریه.
+      </p>
+      <textarea id="opinion" placeholder="اینجا بنویس..." oninput="countWords()"></textarea>
+      <p id="word-count" style="font-size:11px;color:#e5d5ef;text-align:left">۰ از ۱۰۰۰ کلمه</p>
+    </div>
+  </div>
+
+  <div class="card copy-area" id="copy-area">
+    <span style="font-size:45px">🎀</span>
+    <h2 style="margin:12px 0">همه‌چی آماده‌ست!</h2>
+    <p class="subtitle">
+      تمام جواب‌ها و نوشته‌هات رو می‌تونی یکجا کپی کنی.
+    </p>
+    <button class="copy-btn" onclick="copyAllAnswers()">📋 کپی تمام جواب‌ها</button>
+    <div class="copy-instruction" id="copy-instruction">
+      <div style="font-size:35px">💗</div>
+      <strong>جواب‌هات کپی شد!</strong>
+      <p>حالا چیزی که کپی کردی رو برای علی بفرست تا جواب‌هات رو ببینه. 🌷</p>
+    </div>
+  </div>
+</section>
+
+<footer>Made with a little bit of magic ✦</footer>
+</main>
+
+<script>
+const starArea=document.getElementById("stars");
+
+for(let i=0;i<65;i++){
+  const star=document.createElement("span");
+  star.className="star";
+  star.textContent=Math.random()>.5?"✦":"·";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.fontSize=(8+Math.random()*15)+"px";
+  star.style.animationDelay=Math.random()*4+"s";
+  starArea.appendChild(star);
+}
+
+function goTo(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const collectedAnswers={
+  quiz:[],
+  envelopes:[],
+  finalAnswer:"",
+  finalAnswerLabel:"",
+  opinion:""
+};
+
+const questions=[
+  {
+    text:"اگه می‌تونستی همین الان به یک جای قشنگ سفر کنی، کجا رو انتخاب می‌کردی؟",
+    answers:["یک ساحل آروم 🌊","یک جنگل پر از گل 🌸","یک شهر پرنور 🌃"]
+  },
+  {
+    text:"کدوم هدیه می‌تونه بیشتر خوشحالت کنه؟",
+    answers:["یک نامه‌ی دست‌نویس 💌","یک سورپرایز غیرمنتظره 🎁","یک روز پر از خنده 😂"]
+  },
+  {
+    text:"به نظرت قشنگ‌ترین چیز در شروع یک آشنایی چیه؟",
+    answers:["صداقت 💜","احترام 🌷","خنده و خوش‌گذرونی ✨"]
+  }
+];
+
+let currentQuestion=0;
+
+function showQuestion(){
+  const q=questions[currentQuestion];
+  document.getElementById("stage").textContent=`مرحله ${currentQuestion+1} از ۳`;
+  document.getElementById("progress").style.width=(currentQuestion/3*100)+"%";
+  document.getElementById("question").textContent=q.text;
+  document.getElementById("feedback").textContent="";
+
+  const answers=document.getElementById("answers");
+  answers.innerHTML="";
+
+  q.answers.forEach((answer,index)=>{
+    const btn=document.createElement("button");
+    btn.className="answer";
+    btn.textContent=answer;
+    btn.onclick=()=>selectAnswer(index);
+    answers.appendChild(btn);
+  });
+}
+
+function selectAnswer(index){
+  const q=questions[currentQuestion];
+
+  collectedAnswers.quiz[currentQuestion]={
+    question:q.text,
+    answer:q.answers[index]
+  };
+
+  document.getElementById("feedback").textContent="انتخاب قشنگی بود! ✨";
+
+  document.querySelectorAll("#answers button").forEach(btn=>btn.disabled=true);
+
+  setTimeout(()=>{
+    currentQuestion++;
+    if(currentQuestion<questions.length){
+      showQuestion();
+    }else{
+      document.getElementById("progress").style.width="100%";
+      goTo("surprises");
+    }
+  },800);
+}
+
+showQuestion();
+
+const envelopeMessages=[
+  "گاهی یک اتفاق کوچیک می‌تونه شروع یک خاطره‌ی قشنگ باشه. 🌷",
+  "امیدوارم امروزت پر از لبخند و اتفاق‌های خوب باشه. ✨",
+  "این پاکت فقط یک یادآوریه که تو شایسته‌ی بهترین اتفاق‌هایی. 💜"
+];
+
+function openEnvelope(index){
+  document.getElementById("envelope-text").textContent=envelopeMessages[index];
+  document.getElementById("envelope-content").style.display="block";
+
+  if(!collectedAnswers.envelopes.some(item=>item.index===index)){
+    collectedAnswers.envelopes.push({
+      index,
+      envelope:`پاکت شماره ${index+1}`,
+      message:envelopeMessages[index]
+    });
+    document.getElementById(`envelope-${index}`).classList.add("opened");
+    createHearts();
+  }
+}
+
+function createHearts(){
+  for(let i=0;i<12;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.textContent=Math.random()>.5?"💗":"✨";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+}
+
+const answerLabels={
+  answer1:"منم دوست دارم ولی غرورم نمی‌ذاشت بگم 😂❤️",
+  answer2:"منم عاشقتمممم 😍❤️",
+  answer3:"بیا رابطه رو شروع کنیممم 😂❤️",
+  answer4:"فعلاً چنین حسی ندارم 🌷"
+};
+
+function chooseAnswer(answer,button){
+  collectedAnswers.finalAnswer=answer;
+  collectedAnswers.finalAnswerLabel=answerLabels[answer];
+
+  document.querySelectorAll(".choice-btn").forEach(btn=>btn.classList.remove("selected"));
+  button.classList.add("selected");
+
+  const result=document.getElementById("final-result");
+
+  if(answer==="answer4"){
+    result.textContent="ممنون که صادقانه جوابت رو گفتی. امیدوارم همیشه اتفاق‌های قشنگی برات بیفته. 🌷";
+  }else{
+    result.textContent="ممنون که احساست رو باهام در میون گذاشتی. 💗";
+    createHearts();
+  }
+
+  document.getElementById("copy-area").classList.add("show");
+}
+
+function countWords(){
+  const textarea=document.getElementById("opinion");
+  let words=textarea.value.trim()?textarea.value.trim().split(/\s+/):[];
+
+  if(words.length>1000){
+    textarea.value=words.slice(0,1000).join(" ");
+    words=textarea.value.trim().split(/\s+/);
+  }
+
+  const count=textarea.value.trim()?words.length:0;
+  document.getElementById("word-count").textContent=`${count} از ۱۰۰۰ کلمه`;
+}
+
+function buildAnswersText(){
+  const opinion=document.getElementById("opinion").value.trim();
+  collectedAnswers.opinion=opinion;
+
+  let text="💌 گزارش پاسخ‌های باغ رازها\n";
+  text+="━━━━━━━━━━━━━━━━━━\n\n";
+  text+="🌸 جواب‌های بازی:\n";
+
+  if(collectedAnswers.quiz.length){
+    collectedAnswers.quiz.forEach((item,index)=>{
+      text+=`\n${index+1}. ${item.question}\nپاسخ: ${item.answer}\n`;
+    });
+  }else{
+    text+="بازی انجام نشده است.\n";
+  }
+
+  text+="\n━━━━━━━━━━━━━━━━━━\n💌 پاکت‌های بازشده:\n";
+
+  if(collectedAnswers.envelopes.length){
+    collectedAnswers.envelopes.forEach(item=>{
+      text+=`\n${item.envelope}\n${item.message}\n`;
+    });
+  }else{
+    text+="هیچ پاکتی باز نشده است.\n";
+  }
+
+  text+="\n━━━━━━━━━━━━━━━━━━\n💗 پاسخ نهایی:\n";
+  text+=collectedAnswers.finalAnswerLabel||"پاسخی انتخاب نشده است.";
+
+  text+="\n\n━━━━━━━━━━━━━━━━━━\n📝 نظر و نوشته:\n";
+  text+=opinion||"نظری نوشته نشده است.";
+  text+="\n\n━━━━━━━━━━━━━━━━━━\nپایان گزارش 🌷";
+
+  return text;
+}
+
+async function copyAllAnswers(){
+  const text=buildAnswersText();
+  const instruction=document.getElementById("copy-instruction");
+
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      throw new Error("Clipboard unavailable");
+    }
+    instruction.classList.add("show");
+  }catch(error){
+    const temporary=document.createElement("textarea");
+    temporary.value=text;
+    temporary.style.position="fixed";
+    temporary.style.top="0";
+    temporary.style.left="-9999px";
+    document.body.appendChild(temporary);
+    temporary.focus();
+    temporary.select();
+
+    try{
+      const copied=document.execCommand("copy");
+      if(copied){
+        instruction.classList.add("show");
+      }else{
+        temporary.style.position="static";
+        temporary.style.opacity="1";
+        temporary.style.width="100%";
+        temporary.style.color="#49304f";
+        temporary.style.background="#fff";
+        temporary.style.marginTop="15px";
+        alert("کپی خودکار انجام نشد. متن جواب‌ها انتخاب شده؛ آن را کپی کن.");
+      }
+    }catch(e){
+      alert("کپی انجام نشد. لطفاً دوباره امتحان کن.");
+    }
+
+    if(temporary.parentNode)temporary.remove();
+  }
+}
+</script>
+</body>
+</html>
